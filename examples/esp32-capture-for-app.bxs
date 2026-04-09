@@ -1,0 +1,52 @@
+cameraConfig = {
+    "pins": {
+        "pin_pwdn": null,
+        "pin_reset": null,
+        "pin_xclk": 10,
+        "pin_siod": 40,
+        "pin_sioc": 39,
+        "pin_d0": 15,
+        "pin_d1": 17,
+        "pin_d2": 18,
+        "pin_d3": 16,
+        "pin_d4": 14,
+        "pin_d5": 12,
+        "pin_d6": 11,
+        "pin_d7": 48,
+        "pin_vsync": 38,
+        "pin_href": 47,
+        "pin_pclk": 13
+    },
+    "frameSize": "qvga",
+    "pixelFormat": "jpeg",
+    "jpegQuality": 12,
+    "fbCount": 1,
+    "xclkFrequency": 20000000
+}
+
+cam = null
+
+try {
+    cam = cameraOpen(cameraConfig).get()
+    capture = cam.capture().get()
+
+    println("format:", capture.format)
+    println("width:", capture.width)
+    println("height:", capture.height)
+    println("length:", capture.length)
+
+    imageBytes = capture.bytes
+    println("Captured image bytes object:", imageBytes)
+
+    // App code continues from here.
+    // Example:
+    // printerPayload = buildPrinterPayload(imageBytes, capture.width, capture.height)
+    // bluetoothSend(printerPayload)
+} catch (e) {
+    println("ESP32 app capture example failed:", e)
+    throw e
+} finally {
+    if (cam != null) {
+        cam.close().get()
+    }
+}

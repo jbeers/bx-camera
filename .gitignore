@@ -1,0 +1,8 @@
+.codex
+.venv/
+target/
+*.elf
+capture.jpg
+panic_debug.txt
+__pycache__/
+*.pyc

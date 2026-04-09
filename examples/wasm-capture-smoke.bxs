@@ -1,0 +1,24 @@
+cam = null
+
+try {
+    cam = cameraOpen({
+        "frameSize": "vga",
+        "pixelFormat": "jpeg",
+        "jpegQuality": 12,
+        "width": 640,
+        "height": 480
+    }).get()
+
+    capture = cam.capture().get()
+    println("format:", capture.format)
+    println("width:", capture.width)
+    println("height:", capture.height)
+    println("length:", capture.length)
+} catch (e) {
+    println("WASM capture smoke failed:", e)
+    throw e
+} finally {
+    if (cam != null) {
+        cam.close().get()
+    }
+}
